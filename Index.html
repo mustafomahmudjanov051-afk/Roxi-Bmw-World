@@ -1,0 +1,69 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ROXI BMW WORLD 2.0</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="hud">
+    <div class="brand">ROXI <span>BMW WORLD</span></div>
+    <div class="subtitle">ULTIMATE 3D SHOWROOM</div>
+    <div class="controls">
+      <span>W A S D — движение</span>
+      <span>МЫШЬ — вращение камеры</span>
+      <span>E — осмотреть BMW</span>
+    </div>
+    <div id="message">Добро пожаловать в ROXI BMW WORLD</div>
+    <div id="carInfo" class="hidden">
+      <button id="closeInfo">✕</button>
+      <h2 id="carName">BMW</h2>
+      <p id="carDescription"></p>
+    </div>
+    <div class="bottom">ROXI BMW WORLD <span>2026</span></div>
+  </div>
+  <div id="crosshair">+</div>
+  <div id="loading">ЗАГРУЗКА 3D САЛОНА...</div>
+  <script>
+  function showError(message) {
+    const loading = document.getElementById("loading");
+    loading.classList.remove("done");
+    loading.innerHTML = `
+      <div style="text-align:center;padding:25px">
+        <h2 style="color:#ff4455">ROXI BMW WORLD</h2>
+        <p style="margin-top:15px;color:white">${message}</p>
+        <p style="margin-top:15px;color:#aaa">
+          Проверь интернет и Console в браузере.
+        </p>
+      </div>
+    `;
+  }
+
+  setTimeout(() => {
+    const loading = document.getElementById("loading");
+    if (!loading.classList.contains("done")) {
+      showError("3D-салон не загрузился за 12 секунд.");
+    }
+  }, 12000);
+
+  window.addEventListener("error", (event) => {
+    showError(event.message || "Ошибка загрузки JavaScript");
+  });
+
+  window.addEventListener("unhandledrejection", (event) => {
+    showError(String(event.reason));
+  });
+</script>
+
+<script type="module" src="script.js"></script>
+</body>
+</html>

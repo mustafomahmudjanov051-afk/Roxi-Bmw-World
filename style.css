@@ -1,0 +1,157 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  overflow: hidden;
+  background: #03070d;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+canvas {
+  display: block;
+}
+
+#hud {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.brand {
+  position: absolute;
+  top: 28px;
+  left: 35px;
+  font-size: 28px;
+  font-weight: 900;
+  letter-spacing: 4px;
+}
+
+.brand span {
+  color: #168cff;
+}
+
+.subtitle {
+  position: absolute;
+  top: 65px;
+  left: 37px;
+  color: #8c9bad;
+  font-size: 10px;
+  letter-spacing: 4px;
+}
+
+.controls {
+  position: absolute;
+  top: 28px;
+  right: 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  text-align: right;
+  color: #d5e5f5;
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+#message {
+  position: absolute;
+  bottom: 75px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 13px 22px;
+  background: #07172bcc;
+  border: 1px solid #168cff88;
+  border-radius: 8px;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.bottom {
+  position: absolute;
+  bottom: 22px;
+  left: 30px;
+  font-size: 11px;
+  letter-spacing: 3px;
+  color: #8c9bad;
+}
+
+.bottom span {
+  color: #168cff;
+}
+
+#crosshair {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: #50b5ff;
+  font-size: 23px;
+  z-index: 6;
+  pointer-events: none;
+}
+
+#carInfo {
+  pointer-events: auto;
+  position: absolute;
+  top: 50%;
+  right: 35px;
+  transform: translateY(-50%);
+  width: 280px;
+  padding: 25px;
+  background: #071321ed;
+  border: 1px solid #168cff;
+  border-radius: 12px;
+  box-shadow: 0 0 35px #168cff33;
+}
+
+#carInfo h2 {
+  margin: 15px 0;
+  color: #48aaff;
+}
+
+#carInfo p {
+  color: #c4d3e2;
+  line-height: 1.6;
+  font-size: 14px;
+}
+
+#closeInfo {
+  float: right;
+  background: none;
+  color: white;
+  border: 0;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.hidden {
+  display: none;
+}
+
+#loading {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: #03070d;
+  z-index: 20;
+  font-size: 13px;
+  letter-spacing: 5px;
+  color: #42aaff;
+}
+
+#loading.done {
+  display: none;
+}
+
+@media (max-width: 600px) {
+  .brand { left: 15px; font-size: 20px; }
+  .subtitle { left: 17px; }
+  .controls { top: 100px; right: 15px; }
+  #carInfo { right: 10px; width: 230px; }
+}
